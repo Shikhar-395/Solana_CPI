@@ -1,0 +1,74 @@
+@import "@xyflow/react/dist/style.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 252 33% 5%;
+    --foreground: 220 33% 98%;
+    --card: 252 28% 8%;
+    --card-foreground: 220 33% 98%;
+    --popover: 252 28% 8%;
+    --popover-foreground: 220 33% 98%;
+    --primary: 264 100% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 28% 15%;
+    --secondary-foreground: 220 33% 98%;
+    --muted: 226 22% 12%;
+    --muted-foreground: 223 14% 67%;
+    --accent: 180 70% 13%;
+    --accent-foreground: 180 91% 72%;
+    --destructive: 0 81% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 226 24% 18%;
+    --input: 226 24% 18%;
+    --ring: 264 100% 64%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    background:
+      linear-gradient(180deg, rgba(153, 69, 255, 0.08), transparent 340px),
+      linear-gradient(90deg, rgba(20, 241, 149, 0.06), transparent 38%),
+      #090711;
+  }
+}
+
+@layer components {
+  .trace-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .react-flow__attribution {
+    display: none;
+  }
+
+  .react-flow__controls,
+  .react-flow__minimap {
+    border: 1px solid hsl(var(--border));
+    background: rgba(13, 11, 25, 0.9);
+    color: hsl(var(--foreground));
+  }
+
+  .react-flow__controls button {
+    border-bottom: 1px solid hsl(var(--border));
+    background: transparent;
+    color: hsl(var(--foreground));
+  }
+
+  .react-flow__controls button:hover {
+    background: rgba(153, 69, 255, 0.15);
+  }
+}
