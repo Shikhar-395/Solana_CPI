@@ -1,13 +1,19 @@
 import { Connection } from "@solana/web3.js";
 
-export const DEFAULT_RPC_URL = "https://api.mainnet-beta.solana.com";
-
 export function getRpcUrl() {
-  return (
+  const rpcUrl = (
     process.env.SOLANA_RPC_URL ||
     process.env.NEXT_PUBLIC_SOLANA_RPC_URL ||
-    DEFAULT_RPC_URL
-  );
+    ""
+  ).trim();
+
+  if (!rpcUrl) {
+    throw new Error(
+      "Missing Solana RPC URL. Add SOLANA_RPC_URL to .env.local.",
+    );
+  }
+
+  return rpcUrl;
 }
 
 export function createSolanaConnection() {
